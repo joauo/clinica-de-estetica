@@ -1,90 +1,79 @@
 import React from 'react';
-import { ClipboardCheck, HeartHandshake, ShieldCheck } from 'lucide-react';
 import { ABOUT_CONTENT } from '../config';
 import {
-  CircularSeal,
-  FourPointStar,
+  AnimatedDivider,
   ImagePlaceholder,
   MotionReveal,
 } from './BrandElements';
-
-function DifferentialIcon({
-  type,
-}: {
-  type: 'clipboard' | 'shield' | 'heart';
-}) {
-  const cls = 'w-4 h-4 text-[#FBF8F2]/85 shrink-0';
-  switch (type) {
-    case 'clipboard':
-      return <ClipboardCheck className={cls} strokeWidth={1.6} aria-hidden="true" />;
-    case 'shield':
-      return <ShieldCheck className={cls} strokeWidth={1.6} aria-hidden="true" />;
-    case 'heart':
-      return <HeartHandshake className={cls} strokeWidth={1.6} aria-hidden="true" />;
-  }
-}
 
 export function AboutSection() {
   return (
     <section
       id="sobre"
-      className="bg-[#6D6B55] text-[#FBF8F2] py-16 md:py-24 rounded-[36px] md:rounded-[48px] mx-2 md:mx-4"
+      className="bg-[#6D6B55] text-[#FBF8F2] py-12 md:py-16 rounded-[28px] md:rounded-[40px] mx-2 md:mx-4"
     >
-      <div className="max-w-[1240px] mx-auto px-6 md:px-10">
-        <MotionReveal className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-center">
-          {/* Esquerda: Espaço vazio para foto da profissional + Selo Circular */}
-          <div className="lg:col-span-4 relative pb-6 pl-4 sm:pl-6">
+      <div className="max-w-[1200px] mx-auto px-5 md:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          {/* Espaço de foto estático */}
+          <div className="lg:col-span-5">
             {/* Ideal: sobre 800x600 */}
-            <div className="overflow-hidden rounded-[28px] border-4 border-[#FBF8F2]/85 aspect-[4/3] lg:aspect-[5/4]">
+            <div className="aspect-[4/3] w-full rounded-[22px] overflow-hidden">
               <ImagePlaceholder
-                ariaLabel="Espaço reservado para foto da profissional (800x600)"
+                ariaLabel="Espaço reservado para foto da profissional ou equipe (800x600)"
                 tone="olive"
-                className="w-full h-full rounded-[24px]"
+                className="w-full h-full rounded-[22px]"
               />
             </div>
-
-            <div className="absolute -bottom-2 left-0 w-24 h-24 md:w-28 md:h-28 drop-shadow-sm">
-              <CircularSeal variant="dark" className="w-full h-full" />
-            </div>
           </div>
 
-          {/* Centro: Apresentação e 3 diferenciais */}
-          <div className="lg:col-span-5">
-            <p className="text-[13px] font-medium tracking-wide text-[#FBF8F2]/85 mb-2">
-              {ABOUT_CONTENT.kicker}
-            </p>
-            <h2 className="font-serif text-[clamp(2rem,3.2vw,2.75rem)] leading-[1.12] text-[#FBF8F2] text-balance mb-5">
-              {ABOUT_CONTENT.heading}
-            </h2>
-            <p className="text-[15px] leading-[1.68] text-[#FBF8F2]/90 mb-7">
-              {ABOUT_CONTENT.bio}
-            </p>
+          {/* Texto curto e 3 itens em lista simples */}
+          <div className="lg:col-span-7">
+            <MotionReveal delay={0}>
+              <h2 className="font-serif text-[clamp(1.85rem,3vw,2.5rem)] leading-[1.14] text-[#FBF8F2] mb-4">
+                {ABOUT_CONTENT.heading}
+              </h2>
+            </MotionReveal>
 
-            <ul className="space-y-3 border-t border-[#FBF8F2]/20 pt-5">
-              {ABOUT_CONTENT.differentials.map((item) => (
-                <li
-                  key={item.id}
-                  className="flex items-center gap-3.5 text-[14.5px] font-medium text-[#FBF8F2]"
-                >
-                  <DifferentialIcon type={item.icon} />
-                  <span>{item.label}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Direita: Cartão de Missão */}
-          <div className="lg:col-span-3">
-            <div className="relative overflow-hidden rounded-[28px] bg-[#FBF8F2] text-[#24231F] p-8 min-h-[250px] flex flex-col justify-between border border-[#DED8CD]/60">
-              <div className="flex justify-end">
-                <FourPointStar className="w-5 h-5 text-[#6D6B55]" />
-              </div>
-              <p className="font-serif text-[23px] leading-[1.32] text-[#24231F] mt-4">
-                {ABOUT_CONTENT.mission}
+            <MotionReveal delay={0.08}>
+              <p className="text-[15.5px] leading-[1.65] text-[#FBF8F2]/92 max-w-[54ch] mb-5">
+                {ABOUT_CONTENT.description}
               </p>
-            </div>
+            </MotionReveal>
+
+            <MotionReveal delay={0.14}>
+              <ul className="space-y-2 text-[14.5px] text-[#FBF8F2]/95">
+                {ABOUT_CONTENT.highlights.map((item) => (
+                  <li key={item} className="flex items-start gap-2.5">
+                    <span className="text-[#FBF8F2]/70" aria-hidden="true">
+                      •
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </MotionReveal>
           </div>
-        </MotionReveal>
+        </div>
+
+        {/* Linha horizontal compacta de 3 passos */}
+        <div className="mt-8 md:mt-10">
+          <AnimatedDivider light className="mb-6" />
+          <MotionReveal delay={0.1}>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+              {ABOUT_CONTENT.compactSteps.map((step) => (
+                <div
+                  key={step.number}
+                  className="flex items-center gap-3 text-[14px] text-[#FBF8F2]"
+                >
+                  <span className="w-7 h-7 rounded-full border border-[#FBF8F2]/35 flex items-center justify-center text-xs font-medium tabular-nums shrink-0">
+                    {step.number}
+                  </span>
+                  <span className="font-medium">{step.label}</span>
+                </div>
+              ))}
+            </div>
+          </MotionReveal>
+        </div>
       </div>
     </section>
   );
