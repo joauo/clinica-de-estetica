@@ -103,11 +103,11 @@ export function ContactAndFooter({
 
           <AnimatedDivider light className="mb-7" />
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
             {/* Formulário WhatsApp */}
-            <MotionReveal className="lg:col-span-6">
+            <MotionReveal className="lg:col-span-6 flex flex-col">
               {generatedWaUrl ? (
-                <div className="rounded-[22px] bg-[#FBF8F2] text-[#24231F] p-6 md:p-7 border border-[#DED8CD]">
+                <div className="flex-1 flex flex-col justify-center rounded-[22px] bg-[#FBF8F2] text-[#24231F] p-6 md:p-7 border border-[#DED8CD]">
                   <div className="flex items-center gap-2.5 mb-3">
                     <CheckCircle2 className="w-5 h-5 text-[#6D6B55] shrink-0" />
                     <h3 className="font-serif text-2xl font-medium">
@@ -141,7 +141,7 @@ export function ContactAndFooter({
                 <form
                   onSubmit={handleSubmit}
                   noValidate
-                  className="space-y-4 rounded-[22px] bg-[#5E5C49] border border-[#FBF8F2]/20 p-5 md:p-7"
+                  className="flex-1 flex flex-col gap-4 rounded-[22px] bg-[#5E5C49] border border-[#FBF8F2]/20 p-5 md:p-7"
                 >
                   <div>
                     <label
@@ -201,7 +201,7 @@ export function ContactAndFooter({
                     </select>
                   </div>
 
-                  <div>
+                  <div className="flex-1 flex flex-col">
                     <label
                       htmlFor="agendamento-mensagem"
                       className="block text-xs font-medium text-[#FBF8F2]/90 mb-1.5"
@@ -214,7 +214,7 @@ export function ContactAndFooter({
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder="Informe preferência de dia ou turno"
-                      className="w-full px-4 py-2.5 rounded-xl bg-[#52503F] border border-[#FBF8F2]/28 text-sm text-[#FBF8F2] placeholder:text-[#FBF8F2]/65 focus:outline-none focus:border-[#FBF8F2] focus:ring-1 focus:ring-[#FBF8F2] transition-colors resize-none"
+                      className="w-full flex-1 min-h-[100px] px-4 py-2.5 rounded-xl bg-[#52503F] border border-[#FBF8F2]/28 text-sm text-[#FBF8F2] placeholder:text-[#FBF8F2]/65 focus:outline-none focus:border-[#FBF8F2] focus:ring-1 focus:ring-[#FBF8F2] transition-colors resize-none"
                     />
                   </div>
 

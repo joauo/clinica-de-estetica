@@ -1,10 +1,6 @@
 import React from 'react';
-import { ABOUT_CONTENT } from '../config';
-import {
-  AnimatedDivider,
-  ImagePlaceholder,
-  MotionReveal,
-} from './BrandElements';
+import { ABOUT_CONTENT, ABOUT_IMAGE, CLINIC_INFO } from '../config';
+import { AnimatedDivider, MotionReveal } from './BrandElements';
 
 export function AboutSection() {
   return (
@@ -14,14 +10,13 @@ export function AboutSection() {
     >
       <div className="max-w-[1200px] mx-auto px-5 md:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          {/* Espaço de foto estático */}
+          {/* Foto estática */}
           <div className="lg:col-span-5">
-            {/* Ideal: sobre 800x600 */}
-            <div className="aspect-[4/3] w-full rounded-[22px] overflow-hidden">
-              <ImagePlaceholder
-                ariaLabel="Espaço reservado para foto da profissional ou equipe (800x600)"
-                tone="olive"
-                className="w-full h-full rounded-[22px]"
+            <div className="aspect-[4/3] w-full rounded-[22px] overflow-hidden bg-[#5E5C49]">
+              <img
+                src={ABOUT_IMAGE}
+                alt={`Profissional responsável pelo atendimento na ${CLINIC_INFO.name}`}
+                className="w-full h-full object-cover object-top block"
               />
             </div>
           </div>

@@ -6,6 +6,10 @@
 // TROCAR PELA IMAGEM DO HERO (1920x1080, personagens à direita, esquerda limpa)
 export const HERO_IMAGE = '/hero.jpg';
 
+// IMAGEM DA SEÇÃO SOBRE A CLÍNICA
+export const ABOUT_IMAGE =
+  '/assets/aistudio/Retrato_profissional_em_cl_nica_acolhedora_a73205c9.png';
+
 // TROCAR PELO ENDEREÇO DA CLÍNICA
 export const MAPS_QUERY = 'Avenida Nazaré, 500, Nazaré, Belém, PA';
 
