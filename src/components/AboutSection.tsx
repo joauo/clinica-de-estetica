@@ -16,6 +16,9 @@ export function AboutSection() {
               <img
                 src={ABOUT_IMAGE}
                 alt={`Profissional responsável pelo atendimento na ${CLINIC_INFO.name}`}
+                loading="eager"
+                decoding="sync"
+                fetchPriority="high"
                 className="w-full h-full object-cover object-top block"
               />
             </div>

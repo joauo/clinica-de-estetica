@@ -77,6 +77,9 @@ export function HeroSection({
           <img
             src={HERO_IMAGE}
             alt={`Atendimento clínico em ${CLINIC_INFO.name}`}
+            loading="eager"
+            decoding="sync"
+            fetchPriority="high"
             referrerPolicy="no-referrer"
             onError={() => setImgError(true)}
             className="hero-img-desktop w-full h-full object-cover object-[72%_center] block"
