@@ -3,6 +3,9 @@
  * Edite aqui a marca, números, endereço, horários, WhatsApp e textos do site.
  */
 
+// TROCAR PELA IMAGEM DO HERO (1920x1080, personagens à direita, esquerda limpa)
+export const HERO_IMAGE = '/hero.jpg';
+
 // TROCAR PELO ENDEREÇO DA CLÍNICA
 export const MAPS_QUERY = 'Avenida Nazaré, 500, Nazaré, Belém, PA';
 
