@@ -1,7 +1,11 @@
 import React, { useRef, useState } from 'react';
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { CORPORAL_PROCEDURES, FACIAL_PROCEDURES } from '../config';
+import {
+  buildWhatsAppUrl,
+  CORPORAL_PROCEDURES,
+  FACIAL_PROCEDURES,
+} from '../config';
 import {
   AnimatedDivider,
   ImagePlaceholder,
@@ -19,6 +23,7 @@ export function ProceduresSection({
   const shouldReduceMotion = useReducedMotion();
   const scrollContainerRef = useRef<HTMLDivElement | null>(null);
 
+  // Adapte as listas em src/config.ts aos procedimentos que a clínica realmente oferece.
   const items =
     activeTab === 'facial'
       ? FACIAL_PROCEDURES.slice(0, 6)
@@ -62,10 +67,10 @@ export function ProceduresSection({
               role="tab"
               aria-selected={activeTab === 'facial'}
               onClick={() => handleTabChange('facial')}
-              className={`px-5 py-2 rounded-full text-[13.5px] font-medium transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#24251B] ${
+              className={`px-5 py-2 rounded-full text-[14px] font-medium transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#24251B] ${
                 activeTab === 'facial'
                   ? 'bg-[#24251B] text-[#FBF8F2]'
-                  : 'text-[#5F5B53] hover:text-[#24231F]'
+                  : 'text-[#4A4740] hover:text-[#24231F]'
               }`}
             >
               Facial
@@ -75,10 +80,10 @@ export function ProceduresSection({
               role="tab"
               aria-selected={activeTab === 'corporal'}
               onClick={() => handleTabChange('corporal')}
-              className={`px-5 py-2 rounded-full text-[13.5px] font-medium transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#24251B] ${
+              className={`px-5 py-2 rounded-full text-[14px] font-medium transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#24251B] ${
                 activeTab === 'corporal'
                   ? 'bg-[#24251B] text-[#FBF8F2]'
-                  : 'text-[#5F5B53] hover:text-[#24231F]'
+                  : 'text-[#4A4740] hover:text-[#24231F]'
               }`}
             >
               Corporal
@@ -103,9 +108,14 @@ export function ProceduresSection({
               className="flex md:grid md:grid-cols-3 gap-4 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar pb-2 md:pb-0"
             >
               {items.map((item) => (
-                <article
+                <a
                   key={item.id}
-                  className="snap-start shrink-0 w-[82%] sm:w-[48%] md:w-auto rounded-[22px] bg-[#FBF8F2] border border-[#DED8CD] p-4 md:p-5 flex flex-col"
+                  href={buildWhatsAppUrl(
+                    `Olá! Quero saber mais sobre ${item.title}`
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group snap-start shrink-0 w-[82%] sm:w-[48%] md:w-auto rounded-[22px] bg-[#FBF8F2] border border-[#DED8CD] hover:border-[#6D6B55] hover:bg-[#F5F0E6] p-4 md:p-5 flex flex-col transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#24251B]"
                 >
                   {/* Ideal: procedimentos 800x600 */}
                   <div className="aspect-[4/3] w-full rounded-[16px] overflow-hidden mb-4">
@@ -119,10 +129,14 @@ export function ProceduresSection({
                   <h3 className="font-serif text-[22px] leading-snug font-medium text-[#24231F]">
                     {item.title}
                   </h3>
-                  <p className="mt-1.5 text-[14px] leading-[1.55] text-[#5F5B53]">
+                  <p className="mt-1.5 text-[14.5px] md:text-[15px] leading-[1.6] text-[#4A4740]">
                     {item.description}
                   </p>
-                </article>
+                  <div className="mt-auto pt-4 inline-flex items-center gap-1.5 text-[14px] font-medium text-[#24231F] group-hover:text-[#6D6B55] transition-colors">
+                    <span>Saber mais no WhatsApp</span>
+                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </div>
+                </a>
               ))}
             </div>
           </motion.div>

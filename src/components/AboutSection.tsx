@@ -15,7 +15,7 @@ export function AboutSection() {
             <div className="aspect-[4/3] w-full rounded-[22px] overflow-hidden bg-[#5E5C49]">
               <img
                 src={ABOUT_IMAGE}
-                alt={`Profissional responsável pelo atendimento na ${CLINIC_INFO.name}`}
+                alt={`Retrato da profissional responsável pelos atendimentos na ${CLINIC_INFO.name}`}
                 loading="eager"
                 decoding="sync"
                 fetchPriority="high"
@@ -24,7 +24,7 @@ export function AboutSection() {
             </div>
           </div>
 
-          {/* Texto curto e 3 itens em lista simples */}
+          {/* Texto curto, registro profissional e 3 itens em lista simples */}
           <div className="lg:col-span-7">
             <MotionReveal delay={0}>
               <h2 className="font-serif text-[clamp(1.85rem,3vw,2.5rem)] leading-[1.14] text-[#FBF8F2] mb-4">
@@ -33,16 +33,19 @@ export function AboutSection() {
             </MotionReveal>
 
             <MotionReveal delay={0.08}>
-              <p className="text-[15.5px] leading-[1.65] text-[#FBF8F2]/92 max-w-[54ch] mb-5">
+              <p className="text-[15.5px] md:text-[16px] leading-[1.65] text-[#FBF8F2] max-w-[54ch] mb-3">
                 {ABOUT_CONTENT.description}
+              </p>
+              <p className="text-[14px] font-medium text-[#FBF8F2]/90 mb-5">
+                {ABOUT_CONTENT.credentialLine}
               </p>
             </MotionReveal>
 
             <MotionReveal delay={0.14}>
-              <ul className="space-y-2 text-[14.5px] text-[#FBF8F2]/95">
+              <ul className="space-y-2 text-[14.5px] md:text-[15px] text-[#FBF8F2]">
                 {ABOUT_CONTENT.highlights.map((item) => (
                   <li key={item} className="flex items-start gap-2.5">
-                    <span className="text-[#FBF8F2]/70" aria-hidden="true">
+                    <span className="text-[#FBF8F2]/85" aria-hidden="true">
                       •
                     </span>
                     <span>{item}</span>
@@ -61,9 +64,9 @@ export function AboutSection() {
               {ABOUT_CONTENT.compactSteps.map((step) => (
                 <div
                   key={step.number}
-                  className="flex items-center gap-3 text-[14px] text-[#FBF8F2]"
+                  className="flex items-center gap-3 text-[14.5px] md:text-[15px] text-[#FBF8F2]"
                 >
-                  <span className="w-7 h-7 rounded-full border border-[#FBF8F2]/35 flex items-center justify-center text-xs font-medium tabular-nums shrink-0">
+                  <span className="w-7 h-7 rounded-full border border-[#FBF8F2]/50 flex items-center justify-center text-[13px] font-medium tabular-nums shrink-0">
                     {step.number}
                   </span>
                   <span className="font-medium">{step.label}</span>

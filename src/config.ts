@@ -1,7 +1,10 @@
 /**
  * ARQUIVO CENTRAL DE CONFIGURAÇÃO
- * Edite aqui a marca, números, endereço, horários, WhatsApp e textos do site.
+ * Edite aqui a marca, números, endereço, CNPJ, horários, WhatsApp e textos do site.
  */
+
+// TROCAR PELO NÚMERO DE WHATSAPP DE EXEMPLO PELO DA CLÍNICA (DDI + DDD + número, apenas dígitos)
+export const WHATSAPP_NUMBER = '5581999999999';
 
 // TROCAR PELA IMAGEM DO HERO (1920x1080, personagens à direita, esquerda limpa)
 export const HERO_IMAGE = '/hero.jpg';
@@ -10,17 +13,19 @@ export const HERO_IMAGE = '/hero.jpg';
 export const ABOUT_IMAGE =
   '/assets/aistudio/Retrato_profissional_em_cl_nica_acolhedora_a73205c9.png';
 
-// TROCAR PELO ENDEREÇO DA CLÍNICA
-export const MAPS_QUERY = 'Avenida Nazaré, 500, Nazaré, Belém, PA';
+// TROCAR PELO ENDEREÇO DA CLÍNICA PARA O MAPA E PARA O BOTÃO "COMO CHEGAR"
+export const MAPS_QUERY = 'Recife, PE';
 
 export const CLINIC_INFO = {
   name: '[Nome da Clínica]',
+  city: '[Cidade]',
   tagline: 'Estética facial e corporal',
   professionalName: '[Nome da Profissional]',
-  address: 'Av. Nazaré, 500, Nazaré, Belém - PA',
+  professionalCredential: '[Registro profissional: CRBM / CRM / CRBio / outro]',
+  address: '[Endereço da clínica]',
+  cnpj: 'CNPJ: [00.000.000/0000-00]',
   whatsappDisplay: '[WhatsApp]',
-  // Substitua pelos dígitos reais com DDI + DDD + número (ex.: '5591999999999')
-  whatsappDigits: '5500000000000',
+  whatsappDigits: WHATSAPP_NUMBER,
   instagramDisplay: '[Instagram]',
   instagramUrl: '#agendamento',
   businessHours: [
@@ -32,7 +37,7 @@ export const CLINIC_INFO = {
 };
 
 export function buildWhatsAppUrl(customMessage?: string): string {
-  const cleanDigits = CLINIC_INFO.whatsappDigits.replace(/\D/g, '') || '5500000000000';
+  const cleanDigits = WHATSAPP_NUMBER.replace(/\D/g, '') || '5581999999999';
   const text = encodeURIComponent(
     customMessage || CLINIC_INFO.defaultWhatsappMessage
   );
@@ -49,7 +54,8 @@ export function buildGoogleMapsDirectionsUrl(query: string = MAPS_QUERY): string
 
 export interface HeroMetric {
   id: string;
-  target: number;
+  display?: string;
+  target?: number;
   prefix?: string;
   suffix?: string;
   label: string;
@@ -58,40 +64,44 @@ export interface HeroMetric {
 export const HERO_CONTENT = {
   kicker: 'Clínica de estética facial e corporal',
   headlineLine1: 'Cuidados faciais e corporais',
-  headlineLine2Italic: 'com acompanhamento médico.',
+  headlineLine2Italic: 'com acompanhamento profissional.',
   subtitle:
     'Avaliação presencial para indicar apenas os procedimentos adequados ao seu objetivo.',
   primaryCta: 'Agendar avaliação',
   secondaryCta: 'Ver procedimentos',
   metrics: [
-    // SUBSTITUIR PELO DADO REAL
+    // SUBSTITUIR PELO DADO REAL (ex.: display: '8+' ou target: 8, suffix: '+')
     {
       id: 'anos',
-      target: 8,
-      suffix: '+',
+      display: '[00]+',
       label: 'Anos de atuação',
     },
-    // SUBSTITUIR PELO DADO REAL
+    // SUBSTITUIR PELO DADO REAL (ex.: display: '1.800+' ou target: 1800, suffix: '+')
     {
       id: 'pacientes',
-      target: 1800,
-      suffix: '+',
+      display: '[00]+',
       label: 'Pacientes atendidas',
     },
-    // SUBSTITUIR PELO DADO REAL
+    // SUBSTITUIR PELO DADO REAL (ex.: display: '4.200+' ou target: 4200, suffix: '+')
     {
       id: 'procedimentos',
-      target: 4200,
-      suffix: '+',
+      display: '[00]+',
       label: 'Procedimentos realizados',
     },
   ] as HeroMetric[],
 };
 
+export const SOCIAL_PROOF_CONTENT = {
+  // EDITE O TEXTO DA FAIXA DE PROVA SOCIAL LOGO ABAIXO DO HERO
+  text: '★ 4,9 no Google · [000]+ avaliações',
+};
+
 export const ABOUT_CONTENT = {
   heading: 'Sobre a clínica',
   description:
-    'Na [Nome da Clínica], cada atendimento começa com uma escuta atenta e exame clínico. [Nome da Profissional] conduz as avaliações e acompanha a evolução de cada paciente do primeiro contato ao retorno.',
+    'Na [Nome da Clínica], cada atendimento começa com uma escuta atenta e avaliação individualizada. [Nome da Profissional] conduz as avaliações e garante acompanhamento profissional do primeiro contato ao retorno.',
+  credentialLine:
+    '[Nome da Profissional] · [Registro profissional: CRBM / CRM / CRBio / outro]',
   highlights: [
     'Atendimento com hora marcada',
     'Protocolos definidos após avaliação presencial',
@@ -110,6 +120,7 @@ export interface ProcedureItem {
   description: string;
 }
 
+// ATENÇÃO: Adapte esta lista aos procedimentos que a clínica realmente oferece.
 export const FACIAL_PROCEDURES: ProcedureItem[] = [
   {
     id: 'limpeza-pele',
@@ -143,6 +154,7 @@ export const FACIAL_PROCEDURES: ProcedureItem[] = [
   },
 ];
 
+// ATENÇÃO: Adapte esta lista aos procedimentos que a clínica realmente oferece.
 export const CORPORAL_PROCEDURES: ProcedureItem[] = [
   {
     id: 'drenagem',
@@ -273,7 +285,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'faq-4',
     question: 'Existem contraindicações?',
     answer:
-      'Sim. Gestação, lactação, alergias ou infecções locais são verificadas durante a avaliação clínica.',
+      'Sim. Gestação, lactação, alergias ou infecções locais são verificadas durante a avaliação inicial.',
   },
   {
     id: 'faq-5',

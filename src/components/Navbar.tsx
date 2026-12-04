@@ -38,7 +38,7 @@ export function Navbar({ onScheduleClick }: { onScheduleClick: () => void }) {
           : 'bg-transparent border-b border-transparent'
       }`}
     >
-      <div className="w-full px-5 md:px-[6%] h-16 md:h-18 flex items-center justify-between gap-3 lg:gap-6">
+      <div className="max-w-[1200px] mx-auto px-5 md:px-10 h-16 md:h-18 flex items-center justify-between gap-3 lg:gap-6">
         <a
           href="#inicio"
           aria-label={`${CLINIC_INFO.name} Início`}
@@ -55,7 +55,7 @@ export function Navbar({ onScheduleClick }: { onScheduleClick: () => void }) {
             <a
               key={link.href}
               href={link.href}
-              className="text-[12.5px] lg:text-[13.5px] font-medium text-[#24231F]/85 hover:text-[#24231F] py-1 whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#24251B] rounded-sm"
+              className="text-[13.5px] lg:text-[14px] font-medium text-[#24231F]/90 hover:text-[#24231F] py-1 whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#24251B] rounded-sm"
             >
               {link.label}
             </a>
@@ -66,7 +66,7 @@ export function Navbar({ onScheduleClick }: { onScheduleClick: () => void }) {
           <button
             type="button"
             onClick={onScheduleClick}
-            className="hidden md:inline-flex items-center gap-2 px-4 lg:px-5 py-2.5 rounded-full bg-[#24251B] text-[#FBF8F2] text-[12.5px] lg:text-[13px] font-medium hover:bg-[#38392B] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#24251B] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7F3EC]"
+            className="hidden md:inline-flex items-center gap-2 px-4 lg:px-5 py-2.5 rounded-full bg-[#24251B] text-[#FBF8F2] text-[13px] lg:text-[13.5px] font-medium hover:bg-[#38392B] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#24251B] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7F3EC]"
           >
             <span>Agendar avaliação</span>
             <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -86,7 +86,7 @@ export function Navbar({ onScheduleClick }: { onScheduleClick: () => void }) {
 
       {mobileMenuOpen && (
         <div className="md:hidden border-t border-[#DED8CD] bg-[#F7F3EC] px-5 py-4">
-          <nav aria-label="Navegação mobile" className="flex flex-col gap-1">
+          <nav aria-label="Navegação mobile" className="max-w-[1200px] mx-auto flex flex-col gap-1">
             {NAV_LINKS.map((link) => (
               <button
                 key={link.href}

@@ -85,7 +85,7 @@ export function BeforeAfterSection() {
               >
                 <div className="grid grid-cols-2 gap-3 mb-4">
                   <div>
-                    <div className="text-[11px] font-medium uppercase tracking-wider text-[#D8D3C4]/80 mb-1.5">
+                    <div className="text-[12px] font-medium uppercase tracking-wider text-[#E5E0D5] mb-1.5">
                       Antes
                     </div>
                     {/* Ideal: antes e depois 600x600 */}
@@ -96,7 +96,7 @@ export function BeforeAfterSection() {
                     />
                   </div>
                   <div>
-                    <div className="text-[11px] font-medium uppercase tracking-wider text-[#D8D3C4]/80 mb-1.5">
+                    <div className="text-[12px] font-medium uppercase tracking-wider text-[#E5E0D5] mb-1.5">
                       Depois
                     </div>
                     {/* Ideal: antes e depois 600x600 */}
@@ -111,7 +111,7 @@ export function BeforeAfterSection() {
                 <h3 className="font-serif text-[21px] leading-snug text-[#FBF8F2]">
                   {pair.title}
                 </h3>
-                <p className="mt-1 text-[13.5px] leading-relaxed text-[#D8D3C4]/80">
+                <p className="mt-1 text-[14.5px] leading-[1.6] text-[#E5E0D5]">
                   {pair.caption}
                 </p>
               </article>
@@ -139,7 +139,7 @@ export function BeforeAfterSection() {
             ))}
           </div>
 
-          <p className="text-[12.5px] text-[#D8D3C4]/75 text-center sm:text-right">
+          <p className="text-[14px] text-[#E5E0D5] text-center sm:text-right">
             {RESULTS_CONTENT.disclaimer}
           </p>
         </div>

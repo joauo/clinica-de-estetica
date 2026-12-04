@@ -72,7 +72,7 @@ export function TestimonialsSection() {
                     />
                   ))}
                 </div>
-                <p className="text-[14.5px] leading-[1.65] text-[#24231F]/90">
+                <p className="text-[15px] leading-[1.65] text-[#24231F]">
                   &ldquo;{activeTestimonial.quote}&rdquo;
                 </p>
               </div>
@@ -87,10 +87,10 @@ export function TestimonialsSection() {
                   className="w-14 h-14 rounded-full shrink-0"
                 />
                 <div>
-                  <div className="text-[14px] font-semibold text-[#24231F]">
+                  <div className="text-[14.5px] font-semibold text-[#24231F]">
                     {activeTestimonial.author}
                   </div>
-                  <div className="text-[12.5px] text-[#5F5B53]">
+                  <div className="text-[14px] text-[#4A4740]">
                     {activeTestimonial.procedure}
                   </div>
                 </div>
@@ -135,7 +135,7 @@ export function TestimonialsSection() {
                     />
                   ))}
                 </div>
-                <p className="text-[14.5px] leading-[1.65] text-[#24231F]/90">
+                <p className="text-[15px] leading-[1.65] text-[#24231F]">
                   &ldquo;{item.quote}&rdquo;
                 </p>
               </div>
@@ -150,10 +150,10 @@ export function TestimonialsSection() {
                   className="w-14 h-14 rounded-full shrink-0"
                 />
                 <div>
-                  <div className="text-[14px] font-semibold text-[#24231F]">
+                  <div className="text-[14.5px] font-semibold text-[#24231F]">
                     {item.author}
                   </div>
-                  <div className="text-[12.5px] text-[#5F5B53]">
+                  <div className="text-[14px] text-[#4A4740]">
                     {item.procedure}
                   </div>
                 </div>

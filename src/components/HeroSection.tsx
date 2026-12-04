@@ -76,7 +76,7 @@ export function HeroSection({
         {showImage ? (
           <img
             src={HERO_IMAGE}
-            alt={`Atendimento clínico em ${CLINIC_INFO.name}`}
+            alt={`Ambiente de atendimento estético em ${CLINIC_INFO.name} com profissional e paciente`}
             loading="eager"
             decoding="sync"
             fetchPriority="high"
@@ -100,11 +100,11 @@ export function HeroSection({
         />
       </div>
 
-      {/* Conteúdo à esquerda acima do degradê */}
-      <div className="relative z-20 w-full px-5 md:pl-[9%] md:pr-[6%] lg:pl-[10%] xl:pl-[10.5%] 2xl:pl-[12%]">
+      {/* Conteúdo à esquerda acima do degradê, alinhado ao container principal */}
+      <div className="relative z-20 w-full max-w-[1200px] mx-auto px-5 md:px-10">
         <div className="w-full max-w-[560px]">
           <MotionReveal delay={0}>
-            <p className="text-[12.5px] md:text-[13px] font-medium text-[#5F5B53] mb-2 md:mb-3">
+            <p className="text-[13px] md:text-[14px] font-medium text-[#4A4740] mb-2 md:mb-3">
               {HERO_CONTENT.kicker}
             </p>
           </MotionReveal>
@@ -119,7 +119,7 @@ export function HeroSection({
           </MotionReveal>
 
           <MotionReveal delay={0.12}>
-            <p className="text-[15px] md:text-[15.5px] leading-[1.55] text-[#24231F]/85 md:text-[#5F5B53] max-w-[46ch] mb-5 md:mb-6">
+            <p className="text-[15px] md:text-[15.5px] leading-[1.55] text-[#24231F]/90 md:text-[#4A4740] max-w-[46ch] mb-5 md:mb-6">
               {HERO_CONTENT.subtitle}
             </p>
           </MotionReveal>
@@ -152,14 +152,18 @@ export function HeroSection({
             <div className="mt-5 md:mt-7 pt-3.5 md:pt-4 border-t border-[#24231F]/18 grid grid-cols-3 gap-3 md:gap-6">
               {HERO_CONTENT.metrics.map((metric) => (
                 <div key={metric.id}>
-                  <div className="font-serif text-[22px] md:text-[28px] lg:text-[32px] leading-none font-medium text-[#24231F]">
-                    <CountUpValue
-                      target={metric.target}
-                      prefix={metric.prefix}
-                      suffix={metric.suffix}
-                    />
+                  <div className="font-serif text-[22px] md:text-[28px] lg:text-[32px] leading-none font-medium text-[#24231F] tabular-nums">
+                    {metric.display ? (
+                      metric.display
+                    ) : (
+                      <CountUpValue
+                        target={metric.target ?? 0}
+                        prefix={metric.prefix}
+                        suffix={metric.suffix}
+                      />
+                    )}
                   </div>
-                  <div className="mt-1 text-[11px] md:text-[13px] leading-tight text-[#5F5B53]">
+                  <div className="mt-1 text-[12px] md:text-[13.5px] leading-tight text-[#4A4740]">
                     {metric.label}
                   </div>
                 </div>

@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { CLINIC_INFO } from './config';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
+import { SocialProofStrip } from './components/SocialProofStrip';
 import { AboutSection } from './components/AboutSection';
 import { ProceduresSection } from './components/ProceduresSection';
 import { BeforeAfterSection } from './components/BeforeAfterSection';
@@ -14,7 +15,7 @@ export default function App() {
   const nameInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
-    document.title = `${CLINIC_INFO.name} | Estética Facial e Corporal`;
+    document.title = `${CLINIC_INFO.name} | Clínica de Estética em ${CLINIC_INFO.city}`;
   }, []);
 
   const scrollToSchedule = () => {
@@ -36,6 +37,7 @@ export default function App() {
 
       <main>
         <HeroSection onSecondaryClick={scrollToProcedures} />
+        <SocialProofStrip />
         <AboutSection />
         <ProceduresSection onScheduleClick={scrollToSchedule} />
         <BeforeAfterSection />
