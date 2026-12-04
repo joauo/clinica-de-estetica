@@ -38,7 +38,7 @@ export function Navbar({ onScheduleClick }: { onScheduleClick: () => void }) {
           : 'bg-transparent border-b border-transparent'
       }`}
     >
-      <div className="max-w-[1200px] mx-auto px-5 md:px-10 h-16 md:h-18 flex items-center justify-between gap-3 lg:gap-6">
+      <div className="max-w-[1600px] mx-auto px-5 md:px-6 h-16 md:h-18 flex items-center justify-between gap-3 lg:gap-6">
         <a
           href="#inicio"
           aria-label={`${CLINIC_INFO.name} Início`}
@@ -86,7 +86,7 @@ export function Navbar({ onScheduleClick }: { onScheduleClick: () => void }) {
 
       {mobileMenuOpen && (
         <div className="md:hidden border-t border-[#DED8CD] bg-[#F7F3EC] px-5 py-4">
-          <nav aria-label="Navegação mobile" className="max-w-[1200px] mx-auto flex flex-col gap-1">
+          <nav aria-label="Navegação mobile" className="max-w-[1340px] mx-auto flex flex-col gap-1">
             {NAV_LINKS.map((link) => (
               <button
                 key={link.href}

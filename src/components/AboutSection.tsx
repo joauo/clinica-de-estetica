@@ -8,7 +8,7 @@ export function AboutSection() {
       id="sobre"
       className="bg-[#6D6B55] text-[#FBF8F2] py-12 md:py-16 rounded-[28px] md:rounded-[40px] mx-2 md:mx-4"
     >
-      <div className="max-w-[1200px] mx-auto px-5 md:px-10">
+      <div className="max-w-[1600px] mx-auto px-5 md:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Foto estática */}
           <div className="lg:col-span-5">

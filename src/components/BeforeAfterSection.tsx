@@ -40,7 +40,7 @@ export function BeforeAfterSection() {
       id="resultados"
       className="bg-[#171816] text-[#FBF8F2] py-12 md:py-16 rounded-[28px] md:rounded-[40px] mx-2 md:mx-4"
     >
-      <div className="max-w-[1200px] mx-auto px-5 md:px-10">
+      <div className="max-w-[1600px] mx-auto px-5 md:px-6">
         <MotionReveal className="flex items-center justify-between gap-4 mb-6">
           <h2 className="font-serif text-[clamp(2rem,3.4vw,2.75rem)] leading-[1.12] text-[#FBF8F2]">
             {RESULTS_CONTENT.heading}

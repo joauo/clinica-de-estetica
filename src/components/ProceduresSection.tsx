@@ -48,7 +48,7 @@ export function ProceduresSection({
 
   return (
     <section id="procedimentos" className="py-12 md:py-16 bg-[#F7F3EC]">
-      <div className="max-w-[1200px] mx-auto px-5 md:px-10">
+      <div className="max-w-[1600px] mx-auto px-5 md:px-6">
         <MotionReveal className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-5 mb-7">
           <div>
             <h2 className="font-serif text-[clamp(2rem,3.4vw,2.75rem)] leading-[1.12] text-[#24231F]">

@@ -90,7 +90,7 @@ export function ContactAndFooter({
         id="agendamento"
         className="bg-[#6D6B55] text-[#FBF8F2] py-12 md:py-16 rounded-t-[28px] md:rounded-t-[40px] mx-2 md:mx-4"
       >
-        <div className="max-w-[1200px] mx-auto px-5 md:px-10">
+        <div className="max-w-[1600px] mx-auto px-5 md:px-6">
           <MotionReveal className="mb-6">
             <h2 className="font-serif text-[clamp(2rem,3.4vw,2.75rem)] leading-[1.12] text-[#FBF8F2]">
               Agendamento
@@ -318,7 +318,7 @@ export function ContactAndFooter({
 
       {/* Rodapé Enxuto */}
       <footer className="bg-[#171816] text-[#FBF8F2] py-10 mx-2 md:mx-4 rounded-b-[28px] mb-2 md:mb-4">
-        <div className="max-w-[1200px] mx-auto px-5 md:px-10">
+        <div className="max-w-[1600px] mx-auto px-5 md:px-6">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6 pb-8 border-b border-[#FBF8F2]/12">
             <div>
               <a href="#inicio" aria-label="Voltar ao início" className="inline-block">

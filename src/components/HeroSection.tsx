@@ -101,7 +101,7 @@ export function HeroSection({
       </div>
 
       {/* Conteúdo à esquerda acima do degradê, alinhado ao container principal */}
-      <div className="relative z-20 w-full max-w-[1200px] mx-auto px-5 md:px-10">
+      <div className="relative z-20 w-full max-w-[1600px] mx-auto px-5 md:px-6">
         <div className="w-full max-w-[560px]">
           <MotionReveal delay={0}>
             <p className="text-[13px] md:text-[14px] font-medium text-[#4A4740] mb-2 md:mb-3">
